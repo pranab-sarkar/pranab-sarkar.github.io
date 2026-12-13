@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranabesh Sarkar (Pranab) | Backend &amp; Microservices Engineer</title>
+    <meta name="description" content="Technological portfolio of Pranabesh Sarkar (Pranab) — Backend and Microservices Engineer building event-driven systems, REST APIs, and national-scale platforms with Laravel, Spring Boot and RabbitMQ. Based in Dhaka, Bangladesh.">
+
+    <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0c',
+                        surface: '#121216',
+                        orangeTech: '#fa7107',
+                        cyanTelemetry: '#38bdf8',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                        'spin-reverse-slow': 'spin-reverse 26s linear infinite',
+                        'pulse-glow': 'pulseGlow 3.2s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+                            '50%': { opacity: '0.95', transform: 'scale(1.04)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Cyber-Engineering Styles -->
+    <style>
+        :root {
+            --bg-obsidian: #0a0a0c;
+            --bg-surface: #121216;
+            --accent-orange: #fa7107;
+            --accent-cyan: #38bdf8;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #fa7107, #38bdf8);
+            border-radius: 9999px;
+        }
+
+        /* Elevated Dark Glass Cards */
+        .cyber-card {
+            background: rgba(18, 18, 22, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(250, 113, 7, 0.45);
+            box-shadow: 0 0 28px rgba(250, 113, 7, 0.12), inset 0 0 18px rgba(56, 189, 248, 0.04);
+            transform: translateY(-4px);
+        }
+
+        /* Gradient Text */
+        .text-gradient-orange {
+            background: linear-gradient(135deg, #ffffff 0%, #fa7107 58%, #fb923c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '_';
+            color: #fa7107;
+            animation: blink 1s step-end infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active Nav Link */
+        .nav-link.active {
+            color: #fa7107;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #fa7107, #38bdf8);
+            transition: width 0.3s ease;
+            margin-top: 2px;
+        }
+
+        /* Terminal Surface */
+        .terminal-shell {
+            background: linear-gradient(180deg, rgba(12, 12, 16, 0.96) 0%, rgba(18, 18, 22, 0.98) 100%);
+        }
+
+        /* Hero Canvas */
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Subtle HUD Grid Overlay */
+        .hud-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-orangeTech/30 selection:text-white hud-grid">
+
+    <!-- ==================== STICKY GLASSMORPHIC NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Identity -->
+                <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orangeTech to-amber-500 p-[1.5px] shadow-lg shadow-orangeTech/20">
+                        <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-mono font-bold text-orangeTech text-sm group-hover:scale-105 transition-transform">
+                            PS
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-bold text-white tracking-tight block text-base">Pranabesh Sarkar</span>
+                        <span class="font-mono text-[10px] text-cyanTelemetry tracking-widest uppercase">EVENT-DRIVEN BACKENDS // DHAKA</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+                    <a href="#hero" class="nav-link hover:text-orangeTech transition-colors">Home</a>
+                    <a href="#terminal" class="nav-link hover:text-orangeTech transition-colors">Terminal</a>
+                    <a href="#experience" class="nav-link hover:text-orangeTech transition-colors">Experience</a>
+                    <a href="#projects" class="nav-link hover:text-orangeTech transition-colors">Projects</a>
+                    <a href="#skills" class="nav-link hover:text-orangeTech transition-colors">Stack</a>
+                    <a href="#credentials" class="nav-link hover:text-orangeTech transition-colors">Research &amp; Awards</a>
+                    <a href="#contact" class="nav-link hover:text-orangeTech transition-colors">Contact</a>
+                </nav>
+
+                <!-- Copy Email CTA & Mobile Hamburger -->
+                <div class="flex items-center gap-2.5">
+                    <button id="nav-copy-email" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-orangeTech/10 text-orangeTech border border-orangeTech/35 hover:bg-orangeTech hover:text-obsidian transition-all">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy Email</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:text-orangeTech focus:outline-none">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+            <a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Home</a>
+            <a href="#terminal" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Interactive Terminal</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Work Experience</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Featured Projects</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Technical Stack</a>
+            <a href="#credentials" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Publications &amp; Awards</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-orangeTech font-medium">Contact</a>
+            <button id="mobile-copy-email" type="button" class="w-full mt-2 px-4 py-3 rounded-xl text-xs font-mono font-semibold bg-orangeTech/15 text-orangeTech border border-orangeTech/35 text-center">
+                Copy Email: pranab.theprime@gmail.com
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 md:pt-28 md:pb-20 overflow-hidden">
+            <!-- Interactive Particle / Node-Network Canvas -->
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+            <!-- Ambient Glows -->
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-orangeTech/15 rounded-full blur-[130px] pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute bottom-10 -right-32 w-96 h-96 bg-cyanTelemetry/10 rounded-full blur-[140px] pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                    <!-- Left Column: Identity, Bio, CTAs & Metrics -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1">
+                        <!-- Telemetry Status Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/90 border border-orangeTech/30 backdrop-blur-md">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orangeTech opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orangeTech"></span>
+                            </span>
+                            <span class="font-mono text-xs text-cyanTelemetry tracking-wider uppercase">
+                                OPEN TO RELOCATION &bull; DHAKA, BD
+                            </span>
+                        </div>
+
+                        <!-- Name & Role Cycler -->
+                        <div class="space-y-3">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                                Pranabesh Sarkar <span class="text-gradient-orange">(Pranab)</span>
+                            </h1>
+                            <div class="h-9 sm:h-10 flex items-center justify-center lg:justify-start">
+                                <span class="font-mono text-base sm:text-xl text-zinc-200 font-medium">
+                                    <span class="text-cyanTelemetry">&gt;_</span> <span id="typing-role" class="text-orangeTech typing-cursor"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Impactful Bio -->
+                        <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Backend engineer with <span class="text-white font-semibold">5+ years of experience</span> building scalable, fault-tolerant <span class="text-orangeTech font-medium">event-driven microservices</span>, high-availability REST APIs, and national-scale government platforms on Laravel, Spring Boot, RabbitMQ and Redis. Strong in <span class="text-cyanTelemetry font-medium">distributed systems</span>, API gateways, CQRS, message queues, clean architecture, <span class="text-cyanTelemetry font-medium">OAuth2.0</span>, JWT and RBAC security (OWASP), Docker, CI/CD and observability. Applied AI and award-winning robotics round out the profile.
+                        </p>
+
+                        <!-- Action CTAs & Direct Links -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+                            <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-orangeTech text-obsidian hover:bg-amber-400 hover:shadow-[0_0_26px_rgba(250,113,7,0.45)] transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                                <span>Explore Projects</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </a>
+
+                            <a href="#terminal" class="px-6 py-3.5 rounded-xl font-mono font-semibold text-sm bg-surface text-cyanTelemetry border border-cyanTelemetry/35 hover:bg-cyanTelemetry/10 hover:border-cyanTelemetry transition-all transform hover:-translate-y-0.5">
+                                $_ Open Interactive Terminal
+                            </a>
+
+                            <!-- Direct Icon Links -->
+                            <div class="flex items-center gap-2.5">
+                                <a href="https://www.linkedin.com/in/pranab-csra/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3.5 rounded-xl cyber-card text-zinc-200 hover:text-orangeTech">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/pranab-sarkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3.5 rounded-xl cyber-card text-zinc-200 hover:text-orangeTech">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                </a>
+                                <a href="mailto:pranab.theprime@gmail.com" aria-label="Email Pranab" class="p-3.5 rounded-xl cyber-card text-zinc-200 hover:text-orangeTech">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-6 border-t border-white/10">
+                            <div class="cyber-card rounded-xl p-3.5 text-left">
+                                <div class="text-xl sm:text-2xl font-bold text-orangeTech font-mono">5+ Yrs</div>
+                                <div class="text-[11px] text-zinc-400 mt-0.5">Engineering</div>
+                            </div>
+                            <div class="cyber-card rounded-xl p-3.5 text-left">
+                                <div class="text-xl sm:text-2xl font-bold text-white font-mono">6th / 1st</div>
+                                <div class="text-[11px] text-zinc-400 mt-0.5">Global / Asia (URC '18)</div>
+                            </div>
+                            <div class="cyber-card rounded-xl p-3.5 text-left">
+                                <div class="text-xl sm:text-2xl font-bold text-cyanTelemetry font-mono">2 IEEE</div>
+                                <div class="text-[11px] text-zinc-400 mt-0.5">Publications</div>
+                            </div>
+                            <div class="cyber-card rounded-xl p-3.5 text-left">
+                                <div class="text-xl sm:text-2xl font-bold text-orangeTech font-mono">95%</div>
+                                <div class="text-[11px] text-zinc-400 mt-0.5">Test Coverage (CQRS)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Futuristic Orbital / HUD Portrait Frame -->
+                    <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px] flex items-center justify-center animate-float">
+                            <!-- Outer Pulsing Orange/Cyan Aura -->
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-orangeTech/25 via-transparent to-cyanTelemetry/20 blur-2xl animate-pulse-glow"></div>
+
+                            <!-- Orbital Ring 1 -->
+                            <div class="absolute -inset-4 rounded-full border border-dashed border-orangeTech/45 animate-spin-slow">
+                                <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-orangeTech shadow-[0_0_14px_#fa7107]"></span>
+                            </div>
+
+                            <!-- Orbital Ring 2 -->
+                            <div class="absolute -inset-9 rounded-full border border-cyanTelemetry/25 animate-spin-reverse-slow">
+                                <span class="absolute bottom-5 right-7 w-2.5 h-2.5 rounded-full bg-cyanTelemetry shadow-[0_0_14px_#38bdf8]"></span>
+                            </div>
+
+                            <!-- HUD Corner Brackets -->
+                            <div class="absolute -inset-2 pointer-events-none">
+                                <div class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-orangeTech rounded-tl-lg"></div>
+                                <div class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-cyanTelemetry rounded-tr-lg"></div>
+                                <div class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-cyanTelemetry rounded-bl-lg"></div>
+                                <div class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-orangeTech rounded-br-lg"></div>
+                            </div>
+
+                            <!-- Portrait Container with Fallback SVG/Initials -->
+                            <div class="relative w-full h-full rounded-[2rem] p-[2.5px] bg-gradient-to-br from-orangeTech via-zinc-700 to-cyanTelemetry shadow-[0_0_45px_rgba(250,113,7,0.22)]">
+                                <div class="w-full h-full rounded-[1.85rem] overflow-hidden bg-surface relative flex items-center justify-center">
+                                    <img
+                                        id="portrait-img"
+                                        src="photo.jpg"
+                                        alt="Pranabesh Sarkar (Pranab), Backend and Microservices Engineer"
+                                        class="w-full h-full object-cover object-[50%_18%] hover:scale-105 transition-transform duration-700"
+                                    >
+                                    <!-- Elegant Fallback SVG/Initials if local image is unavailable -->
+                                    <div id="portrait-fallback" class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-surface via-obsidian to-surface text-center p-6">
+                                        <svg class="w-20 h-20 text-orangeTech/80 mb-3" viewBox="0 0 64 64" fill="none">
+                                            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">PS</text>
+                                        </svg>
+                                        <span class="font-mono text-xs text-cyanTelemetry tracking-widest uppercase">Pranabesh Sarkar</span>
+                                        <span class="font-mono text-[10px] text-zinc-500 mt-1">DHAKA-NODE // ONLINE</span>
+                                    </div>
+
+                                    <!-- Bottom Telemetry Bar -->
+                                    <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian/95 via-obsidian/45 to-transparent flex items-end justify-between px-4 pb-3">
+                                        <span class="font-mono text-[11px] text-cyanTelemetry tracking-wider">NODE: PRANAB-CSRA</span>
+                                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-orangeTech/20 text-orangeTech border border-orangeTech/40">ACTIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. INTERACTIVE DEVELOPER TERMINAL ==================== -->
+        <section id="terminal" class="py-20 md:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Interactive Telemetry Shell</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Developer Terminal</h2>
+                    <p class="text-zinc-400 mt-2 text-sm sm:text-base">
+                        Query Pranab's engineering background directly via CLI commands or click a quick-command chip below.
+                    </p>
+                </div>
+
+                <!-- Terminal Window -->
+                <div class="rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(250,113,7,0.1)] terminal-shell reveal">
+                    <!-- Title Bar -->
+                    <div class="flex items-center justify-between px-4 py-3 bg-white/[0.03] border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-orangeTech"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                        </div>
+                        <div class="font-mono text-xs text-zinc-400">pranab@dhaka-node: ~ (zsh)</div>
+                        <div class="font-mono text-[10px] text-cyanTelemetry">SSH // TLS 1.3</div>
+                    </div>
+
+                    <!-- Quick Command Chips -->
+                    <div class="flex flex-wrap items-center gap-2 px-4 py-3 bg-white/[0.015] border-b border-white/5">
+                        <span class="font-mono text-[11px] text-zinc-500 mr-1">Commands:</span>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-orangeTech/15 text-orangeTech border border-orangeTech/30 hover:bg-orangeTech/25 transition-colors" data-cmd="help">help</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="whoami">whoami</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="experience">experience</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="projects">projects</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="stack">stack</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="awards">awards</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="publications">publications</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10 hover:border-cyanTelemetry/50 hover:text-cyanTelemetry transition-colors" data-cmd="contact">contact</button>
+                        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg font-mono text-xs bg-rose-500/10 text-rose-300 border border-rose-500/25 hover:bg-rose-500/20 transition-colors" data-cmd="clear">clear</button>
+                    </div>
+
+                    <!-- Terminal Output Area -->
+                    <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-3 text-zinc-300">
+                        <div class="text-cyanTelemetry">
+                            Connected to <span class="text-white font-semibold">pranab@dhaka-node</span>. Type <span class="text-orangeTech font-semibold">'help'</span> or click a command chip above.
+                        </div>
+                    </div>
+
+                    <!-- Terminal Input Form -->
+                    <form id="terminal-form" class="flex items-center gap-2 px-5 py-3.5 bg-black/40 border-t border-white/10">
+                        <span class="font-mono text-xs sm:text-sm text-orangeTech whitespace-nowrap">pranab@dhaka-node:~$</span>
+                        <input
+                            id="terminal-input"
+                            type="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="Type a command (e.g. whoami, experience, awards)..."
+                            class="w-full bg-transparent text-white font-mono text-xs sm:text-sm focus:outline-none placeholder:text-zinc-600"
+                        >
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. WORK EXPERIENCE TIMELINE ==================== -->
+        <section id="experience" class="py-20 md:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Career Trajectory</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Work Experience</h2>
+                    <p class="text-zinc-400 mt-2 text-sm sm:text-base">
+                        5+ years architecting national-scale microservice platforms, multi-tenant backends, and event-driven systems.
+                    </p>
+                </div>
+
+                <!-- Vertical Glowing Timeline -->
+                <div class="relative border-l-2 border-white/10 ml-3 sm:ml-6 space-y-8 pl-7 sm:pl-10">
+
+                    <!-- 1. DDC -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-orangeTech shadow-[0_0_16px_#fa7107] ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-orangeTech/15 text-orangeTech border border-orangeTech/35">Dec 2023 &ndash; Present</span>
+                                <span class="font-mono text-xs text-cyanTelemetry">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Software Engineer</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">Development Design Consultants Ltd. (DDC)</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Architecting event-driven microservices with RESTful APIs, PHP (Laravel), MySQL, RabbitMQ asynchronous processing, Angular verification workflows, Docker, and CI/CD pipelines for a national government land acquisition management system.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Inevitable IT Ltd. -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-cyanTelemetry shadow-[0_0_14px_#38bdf8] ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-cyanTelemetry/10 text-cyanTelemetry border border-cyanTelemetry/30">Apr 2022 &ndash; Nov 2023</span>
+                                <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Programmer</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">Inevitable IT Ltd.</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Engineered scalable, multi-tenant Laravel backend solutions, mobile API endpoints, and RabbitMQ/Redis message queuing pipelines for real-time SMS delivery and high-traffic web applications.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- AinoviQ IT Ltd. -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-cyanTelemetry/80 ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-white/5 text-zinc-200 border border-white/15">Jan 2022 &ndash; Dec 2023</span>
+                                <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Founder &amp; Lead AI / Backend Architect</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">AinoviQ IT Ltd. (BASIS Associate Member)</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Built an AI virtual try-on platform for apparel (PF-AFN, VITON-HD, RMGN, Detectron2/DensePose, OpenPose), ran on-premise multi-GPU servers (NVIDIA RTX A6000 48GB and 4x RTX 3090 Ti) behind Python inference APIs, and engineered real-time AR try-on modules and an LLM-powered Messenger marketing chatbot before winding down operations in December 2023.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Synesis IT Ltd. -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-orangeTech/80 ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-white/5 text-zinc-200 border border-white/15">Apr 2021 &ndash; Mar 2022</span>
+                                <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Programmer</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">Synesis IT Ltd.</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Designed and architected Spring Boot microservices with gRPC, distributed RabbitMQ messaging, MongoDB-backed SMS services, and Docker containers for the national e-Passport platform.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Excel Technologies Limited -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-cyanTelemetry/80 ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-white/5 text-zinc-200 border border-white/15">Sep 2019 &ndash; Mar 2020</span>
+                                <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Robotics Engineer</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">Excel Technologies Limited</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Led R&amp;D in robotics education and RPA automation using UiPath and Python-Django.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Rover/Robotics Team, IUB -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 ring-4 ring-obsidian"></span>
+                        <div class="cyber-card rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs bg-white/5 text-zinc-200 border border-white/15">Aug 2016 &ndash; Sep 2018</span>
+                                <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Technical Leader</h3>
+                            <p class="text-zinc-300 font-medium text-sm mb-3">Rover/Robotics Team, Independent University, Bangladesh (IUB)</p>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Directed systems integration and autonomous navigation software architecture (C++, Python, ROS, Arduino, OpenCV, GPS path planning) for international robotics competitions.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FEATURED PROJECTS & ARCHITECTURES ==================== -->
+        <section id="projects" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Systems &amp; Engineering</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects &amp; Architectures</h2>
+                    <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+                        Filter by domain or click any architecture card to inspect technical highlights and stack details.
+                    </p>
+                </div>
+
+                <!-- Project Category Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal">
+                    <button type="button" data-project-filter="all" class="project-tab active px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-orangeTech/20 text-orangeTech border border-orangeTech/50">
+                        All
+                    </button>
+                    <button type="button" data-project-filter="microservices" class="project-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        Microservices &amp; Cloud
+                    </button>
+                    <button type="button" data-project-filter="webar" class="project-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        WebAR &amp; AI
+                    </button>
+                    <button type="button" data-project-filter="robotics" class="project-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        Robotics &amp; CV
+                    </button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. FILTERABLE TECHNICAL SKILLS MATRIX ==================== -->
+        <section id="skills" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Technical Stack</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Skills &amp; Capabilities Matrix</h2>
+                    <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+                        Production-tested technologies across backend microservices, browser WebAR, cloud infrastructure, and robotics.
+                    </p>
+                </div>
+
+                <!-- Skill Category Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal">
+                    <button type="button" data-skill-filter="all" class="skill-tab active px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-orangeTech/20 text-orangeTech border border-orangeTech/50">
+                        All Domains
+                    </button>
+                    <button type="button" data-skill-filter="backend" class="skill-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        Backend &amp; Architecture
+                    </button>
+                    <button type="button" data-skill-filter="frontend" class="skill-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        Frontend &amp; WebAR
+                    </button>
+                    <button type="button" data-skill-filter="data" class="skill-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        Data &amp; Messaging
+                    </button>
+                    <button type="button" data-skill-filter="devops" class="skill-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        DevOps &amp; Cloud
+                    </button>
+                    <button type="button" data-skill-filter="ai" class="skill-tab px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all bg-surface text-zinc-300 border border-white/10 hover:border-orangeTech/40">
+                        AI, ML &amp; Robotics
+                    </button>
+                </div>
+
+                <!-- Skills Matrix Grid -->
+                <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. PUBLICATIONS, HONORS & EDUCATION ==================== -->
+        <section id="credentials" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Recognition &amp; Academic Foundation</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Research, Awards &amp; Education</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 reveal">
+                    <!-- Left: IEEE Publications & Education -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- IEEE Publications -->
+                        <div class="cyber-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-5">
+                                <span class="w-9 h-9 rounded-xl bg-cyanTelemetry/15 border border-cyanTelemetry/30 flex items-center justify-center font-mono text-xs font-bold text-cyanTelemetry">IEEE</span>
+                                <h3 class="text-xl font-bold text-white">Research Publications</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                    <div class="font-mono text-[11px] text-orangeTech mb-1">IEEE AMS &bull; 2017</div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">Autonomous Rover Navigation Using GPS Based Path Planning</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Independent University, Bangladesh (IUB)</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                    <div class="font-mono text-[11px] text-orangeTech mb-1">IEEE ICCRE &bull; 2017</div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">2D Mapping/Vertex Finding for Robots</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Algorithmic spatial mapping &amp; vertex detection for robotic path planning</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="cyber-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="w-9 h-9 rounded-xl bg-orangeTech/15 border border-orangeTech/30 flex items-center justify-center font-mono text-xs font-bold text-orangeTech">EDU</span>
+                                <h3 class="text-xl font-bold text-white">Education</h3>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <span class="font-mono text-xs text-cyanTelemetry">Graduated 2018</span>
+                                    <span class="font-mono text-xs text-zinc-400">Dhaka, Bangladesh</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-white">B.Sc. in Computer Science</h4>
+                                <p class="text-sm text-zinc-300 mt-0.5">Independent University, Bangladesh (IUB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: International Awards & Honors -->
+                    <div class="lg:col-span-6">
+                        <div class="cyber-card rounded-2xl p-6 sm:p-7 h-full">
+                            <div class="flex items-center gap-3 mb-5">
+                                <span class="w-9 h-9 rounded-xl bg-orangeTech/15 border border-orangeTech/30 flex items-center justify-center font-mono text-xs font-bold text-orangeTech">TOP</span>
+                                <h3 class="text-xl font-bold text-white">International Awards &amp; Honors</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-orangeTech/25">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-xs font-bold text-orangeTech">6th Globally &amp; 1st in Asia</span>
+                                        <span class="font-mono text-[11px] text-zinc-400">2018</span>
+                                    </div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">University Rover Challenge (URC)</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Technical Leader — Mars Society International Competition</p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-xs font-bold text-cyanTelemetry">10th Globally &amp; 2nd in Asia</span>
+                                        <span class="font-mono text-[11px] text-zinc-400">2017</span>
+                                    </div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">University Rover Challenge (URC)</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Autonomous rover systems &amp; navigation software</p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-xs font-bold text-orangeTech">Champion</span>
+                                        <span class="font-mono text-[11px] text-zinc-400">Sep 2016</span>
+                                    </div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">Techfest Competition, Bangladesh</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Advanced Line Following Robotics. Champion among 45 teams from across the country, with Independent University, Bangladesh.</p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/5">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-xs font-bold text-cyanTelemetry">Competitor</span>
+                                        <span class="font-mono text-[11px] text-zinc-400">2015</span>
+                                    </div>
+                                    <h4 class="font-semibold text-white text-sm sm:text-base">NASA Space Apps Challenge</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">Drone Food Delivery for the International Space Station (ISS)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 md:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="cyber-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden reveal">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-orangeTech/15 rounded-full blur-[90px] pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-cyanTelemetry/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry">// Initiate Connection</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Let's Build Something High-Impact</h2>
+                    <p class="text-zinc-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                        Based in <span class="text-white font-medium">Bashundhara R/A, Dhaka, Bangladesh</span>. Open to distributed systems architecture, WebAR engineering, and senior technical leadership roles, including relocation with visa sponsorship.
+                    </p>
+
+                    <!-- Contact Action Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-9 text-left">
+                        <!-- Copyable Email Card -->
+                        <button id="contact-copy-email" type="button" class="p-5 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-orangeTech/50 transition-all group text-left">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-xs text-orangeTech">Email (Click to Copy)</span>
+                                <svg class="w-4 h-4 text-zinc-400 group-hover:text-orangeTech" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm font-semibold text-white truncate">pranab.theprime@gmail.com</div>
+                        </button>
+
+                        <!-- LinkedIn Card -->
+                        <a href="https://www.linkedin.com/in/pranab-csra/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-cyanTelemetry/50 transition-all group block">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-xs text-cyanTelemetry">LinkedIn</span>
+                                <svg class="w-4 h-4 text-zinc-400 group-hover:text-cyanTelemetry" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm font-semibold text-white truncate">linkedin.com/in/pranab-csra</div>
+                        </a>
+
+                        <!-- GitHub Card -->
+                        <a href="https://github.com/pranab-sarkar" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-orangeTech/50 transition-all group block">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-xs text-orangeTech">GitHub</span>
+                                <svg class="w-4 h-4 text-zinc-400 group-hover:text-orangeTech" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm font-semibold text-white truncate">github.com/pranab-sarkar</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 bg-obsidian/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
+            <div>&copy; <span id="current-year"></span> Pranabesh Sarkar (Pranab). Bashundhara R/A, Dhaka, BD.</div>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/pranab-sarkar" target="_blank" rel="noopener noreferrer" class="hover:text-orangeTech transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/pranab-csra/" target="_blank" rel="noopener noreferrer" class="hover:text-cyanTelemetry transition-colors">LinkedIn</a>
+                <a href="#hero" class="hover:text-white transition-colors">Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Architecture Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="cyber-card rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative border-orangeTech/40 max-h-[90vh] overflow-y-auto">
+            <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="modal-category" class="inline-block px-3 py-1 rounded-full font-mono text-xs bg-orangeTech/15 text-orangeTech border border-orangeTech/35 mb-3"></div>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-3 pr-8"></h3>
+            <p id="modal-summary" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5"></p>
+            <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4 mb-5">
+                <div class="font-mono text-xs text-cyanTelemetry uppercase tracking-wider mb-2.5">Architecture Highlights</div>
+                <ul id="modal-highlights" class="space-y-2 text-sm text-zinc-300 list-disc list-inside"></ul>
+            </div>
+            <div id="modal-tags" class="flex flex-wrap gap-2 mb-5"></div>
+            <div id="modal-demo-wrap" class="hidden">
+                <a id="modal-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold bg-orangeTech text-obsidian hover:bg-amber-400 transition-colors">
+                    <span>Launch Live Demo</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[70] translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="cyber-card rounded-xl px-5 py-3.5 border-orangeTech/50 flex items-center gap-3 shadow-[0_0_25px_rgba(250,113,7,0.2)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-orangeTech"></span>
+            <span id="toast-message" class="text-sm text-white font-mono"></span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const EMAIL_ADDRESS = 'pranab.theprime@gmail.com';
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // ---------------------------------------------------------
+            // 1. PORTRAIT FALLBACK HANDLER
+            // ---------------------------------------------------------
+            const portraitImg = document.getElementById('portrait-img');
+            const portraitFallback = document.getElementById('portrait-fallback');
+            portraitImg.addEventListener('error', () => {
+                portraitImg.classList.add('hidden');
+                portraitFallback.classList.remove('hidden');
+                portraitFallback.classList.add('flex');
+            });
+
+            // ---------------------------------------------------------
+            // 2. TOAST & COPY EMAIL (iFrame-safe execCommand fallback)
+            // ---------------------------------------------------------
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                }, 3200);
+            }
+
+            function copyEmail() {
+                try {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = EMAIL_ADDRESS;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast('Copied: ' + EMAIL_ADDRESS);
+                } catch (err) {
+                    showToast('Email: ' + EMAIL_ADDRESS);
+                }
+            }
+
+            document.getElementById('nav-copy-email').addEventListener('click', copyEmail);
+            document.getElementById('mobile-copy-email').addEventListener('click', copyEmail);
+            document.getElementById('contact-copy-email').addEventListener('click', copyEmail);
+
+            // ---------------------------------------------------------
+            // 3. HERO PARTICLE / NODE-NETWORK CANVAS
+            // ---------------------------------------------------------
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let nodes = [];
+            const mouse = { x: null, y: null, radius: 135 };
+
+            function resizeCanvas() {
+                const hero = document.getElementById('hero');
+                canvas.width = hero.offsetWidth;
+                canvas.height = hero.offsetHeight;
+                initNodes();
+            }
+
+            class Node {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.45;
+                    this.vy = (Math.random() - 0.5) * 0.45;
+                    this.size = Math.random() * 2 + 0.8;
+                    this.color = Math.random() > 0.35 ? 'rgba(250, 113, 7, 0.7)' : 'rgba(56, 189, 248, 0.65)';
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = mouse.x - this.x;
+                        const dy = mouse.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius && dist > 0) {
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            this.x -= (dx / dist) * force * 1.1;
+                            this.y -= (dy / dist) * force * 1.1;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+
+            function initNodes() {
+                nodes = [];
+                const count = Math.min(Math.floor((canvas.width * canvas.height) / 16000), 80);
+                for (let i = 0; i < count; i++) nodes.push(new Node());
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < nodes.length; i++) {
+                    nodes[i].update();
+                    nodes[i].draw();
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(250, 113, 7, ${(1 - dist / 130) * 0.2})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateCanvas);
+            }
+
+            const heroSection = document.getElementById('hero');
+            heroSection.addEventListener('mousemove', (e) => {
+                const rect = heroSection.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+            heroSection.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+            window.addEventListener('resize', resizeCanvas);
+
+            // ---------------------------------------------------------
+            // 4. ANIMATED TYPING ROLE CYCLER
+            // ---------------------------------------------------------
+            const roles = [
+                'Backend Engineer',
+                'Microservices Architect',
+                'Event-Driven Systems Engineer',
+                'API & Platform Engineer'
+            ];
+            const typingEl = document.getElementById('typing-role');
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function typeRole() {
+                const current = roles[roleIdx];
+                typingEl.textContent = isDeleting
+                    ? current.substring(0, charIdx - 1)
+                    : current.substring(0, charIdx + 1);
+                charIdx += isDeleting ? -1 : 1;
+
+                let delay = isDeleting ? 40 : 75;
+                if (!isDeleting && charIdx === current.length) {
+                    delay = 1900;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    delay = 320;
+                }
+                setTimeout(typeRole, delay);
+            }
+
+            // ---------------------------------------------------------
+            // 5. INTERACTIVE DEVELOPER TERMINAL
+            // ---------------------------------------------------------
+            const terminalOutput = document.getElementById('terminal-output');
+            const terminalForm = document.getElementById('terminal-form');
+            const terminalInput = document.getElementById('terminal-input');
+
+            const terminalCommands = {
+                help: `Available commands:
+  <span class="text-orangeTech">whoami</span>        - Identity, location &amp; engineering summary
+  <span class="text-orangeTech">experience</span>    - Career history (DDC, Inevitable IT, AinoviQ, Synesis IT, Excel Tech, IUB)
+  <span class="text-orangeTech">projects</span>      - Featured systems (WebAR, CQRS E-Commerce, Gov Platforms, Rover)
+  <span class="text-orangeTech">stack</span>         - Core technologies across Backend, WebAR, DevOps &amp; Robotics
+  <span class="text-orangeTech">awards</span>        - URC Global Rankings, Techfest Champion, NASA Space Apps
+  <span class="text-orangeTech">publications</span>  - Peer-reviewed IEEE conference papers
+  <span class="text-orangeTech">contact</span>       - Email, LinkedIn, GitHub &amp; Dhaka location
+  <span class="text-orangeTech">clear</span>         - Clear terminal output`,
+                whoami: `<span class="text-white font-semibold">Pranabesh Sarkar (Pranab)</span>
+  Title:    Backend &amp; Microservices Engineer
+  Exp:      5+ Years in Microservices, Event-Driven Systems &amp; National Platforms
+  Location: Bashundhara R/A, Dhaka, Bangladesh`,
+                experience: `• <span class="text-orangeTech">DDC Ltd.</span> (Dec 2023–Present): Software Engineer — Event-driven microservices (Laravel, RabbitMQ, Angular, Docker) for national land acquisition.
+• <span class="text-cyanTelemetry">Inevitable IT Ltd.</span> (Apr 2022–Nov 2023): Programmer — Multi-tenant Laravel, RabbitMQ/Redis SMS queuing.
+• <span class="text-orangeTech">AinoviQ IT Ltd.</span> (Jan 2022–Dec 2023): Founder &amp; Lead AI/Backend Architect — AI virtual try-on, multi-GPU inference, AR modules.
+• <span class="text-orangeTech">Synesis IT Ltd.</span> (Apr 2021–Mar 2022): Programmer — Spring Boot, gRPC, RabbitMQ, MongoDB for national e-Passport.
+• <span class="text-cyanTelemetry">Excel Technologies Ltd.</span> (Sep 2019–Mar 2020): Robotics Engineer — Robotics R&amp;D, UiPath RPA, Python-Django.
+• <span class="text-zinc-300">IUB Rover/Robotics Team</span> (Aug 2016–Sep 2018): Technical Leader — ROS, C++, Python, OpenCV, GPS navigation.`,
+                projects: `1. WebAR Virtual Try-On Suite (Three.js, MediaPipe, TensorFlow) -> https://pkglasstryon.netlify.app
+2. Modular E-Commerce REST Platform (NestJS, CQRS, Event Sourcing, 95% test coverage)
+3. Government Land Acquisition &amp; National e-Passport Systems (Laravel, Spring Boot, gRPC, RabbitMQ)
+4. Virtual Makeup Try-On Engine (Python, FastAPI, MediaPipe)
+5. Automatic Pill Detection &amp; Classification (CBIR, TensorFlow, OpenCV, Fuzzy Logic)
+6. Autonomous Mars Rover &amp; 6-DOF Robotic Arm (ROS, C++, MATLAB Inverse Kinematics)`,
+                stack: `Backend:  PHP (Laravel), Java (Spring Boot), Node.js (NestJS/TS), Python (Django/FastAPI), gRPC, CQRS
+WebAR:    Three.js, MediaPipe, Angular, RxJS, Shopify/WooCommerce/Drupal/Squarespace
+Data:     MySQL, PostgreSQL, MongoDB, Redis, Prisma, TypeORM, RabbitMQ, Kafka, BullMQ
+DevOps:   Docker, Kubernetes, AWS (EC2), Azure, Terraform, Jenkins, GitHub Actions
+Robotics: PyTorch, TensorFlow, OpenCV, ROS, C/C++, Arduino, MATLAB, UiPath`,
+                awards: `★ <span class="text-orangeTech">6th Place Globally &amp; 1st in Asia</span> — University Rover Challenge (URC), 2018 (Technical Leader)
+★ <span class="text-cyanTelemetry">10th Place Globally &amp; 2nd in Asia</span> — University Rover Challenge (URC), 2017
+★ <span class="text-orangeTech">Champion</span> — Techfest Competition, Sep 2016 (Advanced Line Following Robotics, champion among 45 teams nationwide)
+★ <span class="text-cyanTelemetry">Competitor</span> — NASA Space Apps Challenge 2015 (Drone Food Delivery for ISS)`,
+                publications: `• "Autonomous Rover Navigation Using GPS Based Path Planning" — IEEE AMS, 2017 (IUB)
+• "2D Mapping/Vertex Finding for Robots" — IEEE ICCRE, 2017`,
+                contact: `Email:    <span class="text-orangeTech">pranab.theprime@gmail.com</span>
+LinkedIn: <a href="https://www.linkedin.com/in/pranab-csra/" target="_blank" class="text-cyanTelemetry underline">https://www.linkedin.com/in/pranab-csra/</a>
+GitHub:   <a href="https://github.com/pranab-sarkar" target="_blank" class="text-cyanTelemetry underline">https://github.com/pranab-sarkar</a>
+Location: Bashundhara R/A, Dhaka, Bangladesh`
+            };
+
+            function executeCommand(raw) {
+                const cmd = raw.trim().toLowerCase();
+                if (!cmd) return;
+                if (cmd === 'clear') {
+                    terminalOutput.innerHTML = '<div class="text-zinc-500">Terminal cleared. Type \'help\' for commands.</div>';
+                    return;
+                }
+                const entry = document.createElement('div');
+                entry.className = 'space-y-1';
+                const out = terminalCommands[cmd] || `<span class="text-rose-400">zsh: command not found: ${cmd}. Type 'help' for valid commands.</span>`;
+                entry.innerHTML = `
+                    <div class="text-zinc-400"><span class="text-orangeTech">pranab@dhaka-node:~$</span> ${cmd}</div>
+                    <pre class="whitespace-pre-wrap font-mono text-zinc-200 pl-3 border-l border-cyanTelemetry/40">${out}</pre>
+                `;
+                terminalOutput.appendChild(entry);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                executeCommand(terminalInput.value);
+                terminalInput.value = '';
+            });
+
+            document.querySelectorAll('.cmd-chip').forEach(chip => {
+                chip.addEventListener('click', () => executeCommand(chip.dataset.cmd));
+            });
+
+            // ---------------------------------------------------------
+            // 6. FEATURED PROJECTS & DETAIL MODAL
+            // ---------------------------------------------------------
+            const projectsData = [
+                {
+                    id: 1,
+                    category: 'webar',
+                    categoryLabel: 'WebAR & AI',
+                    title: 'WebAR Virtual Try-On Suite',
+                    summary: 'Browser-based virtual try-on for glasses, earrings, and necklaces built with Three.js, MediaPipe, TensorFlow, and Snapchat Lens.',
+                    highlights: [
+                        'Real-time 3D facial landmark tracking and virtual try-on directly in mobile and desktop browsers.',
+                        'Custom 3D model creation pipelines from product photos and technical blueprints.',
+                        'Multi-CMS plugin integrations for Shopify, WooCommerce, Drupal, and Squarespace.'
+                    ],
+                    tags: ['Three.js', 'MediaPipe', 'TensorFlow', 'Snapchat Lens', 'Shopify/WooCommerce'],
+                    demoUrl: 'https://pkglasstryon.netlify.app'
+                },
+                {
+                    id: 2,
+                    category: 'microservices',
+                    categoryLabel: 'Microservices & Cloud',
+                    title: 'Modular E-Commerce REST Platform',
+                    summary: 'Production-grade backend engineered with NestJS, TypeScript, PostgreSQL, Prisma, CQRS, Event Sourcing, and 95% test coverage.',
+                    highlights: [
+                        'Implemented CQRS and Event Sourcing patterns with BullMQ and RabbitMQ for resilient async workflows.',
+                        'Real-time client updates via WebSockets and Server-Sent Events (SSE).',
+                        'Containerized and orchestrated with Docker, Kubernetes, and Terraform; verified via Jest/Supertest (95% coverage).'
+                    ],
+                    tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'CQRS', 'Kubernetes', 'Terraform'],
+                    demoUrl: null
+                },
+                {
+                    id: 3,
+                    category: 'microservices',
+                    categoryLabel: 'Microservices & Cloud',
+                    title: 'Government Land Acquisition & National e-Passport Systems',
+                    summary: 'High-availability distributed government platforms built across Laravel, Spring Boot, Angular, gRPC, RabbitMQ, MySQL, MongoDB, and Docker.',
+                    highlights: [
+                        'Event-driven microservices and Angular verification workflows for national land acquisition management (DDC).',
+                        'Spring Boot microservices with gRPC, RabbitMQ, and MongoDB-backed SMS services for the national e-Passport platform (Synesis IT).',
+                        'Engineered for high availability, strict auditability, and automated CI/CD deployment.'
+                    ],
+                    tags: ['Laravel', 'Spring Boot', 'gRPC', 'RabbitMQ', 'Angular', 'Docker'],
+                    demoUrl: null
+                },
+                {
+                    id: 4,
+                    category: 'webar',
+                    categoryLabel: 'WebAR & AI',
+                    title: 'Virtual Makeup Try-On Engine',
+                    summary: 'Python and FastAPI computer-vision backend utilizing MediaPipe facial landmarks and custom eyeliner rendering utilities.',
+                    highlights: [
+                        'High-precision facial mesh landmark extraction using MediaPipe.',
+                        'Custom geometric eyeliner rendering pipeline exposed via low-latency FastAPI endpoints.'
+                    ],
+                    tags: ['Python', 'FastAPI', 'MediaPipe', 'Computer Vision'],
+                    demoUrl: null
+                },
+                {
+                    id: 5,
+                    category: 'webar',
+                    categoryLabel: 'WebAR & AI',
+                    title: 'Automatic Pill Detection & Classification (CBIR)',
+                    summary: 'Content-based image retrieval system using Python, TensorFlow, OpenCV, fuzzy logic, and weighted Euclidean distance matching.',
+                    highlights: [
+                        'Extracts color, shape, and texture descriptors for automated pharmaceutical pill identification.',
+                        'Combines fuzzy logic inference with weighted Euclidean distance matching for robust classification.'
+                    ],
+                    tags: ['Python', 'TensorFlow', 'OpenCV', 'Fuzzy Logic', 'CBIR'],
+                    demoUrl: null
+                },
+                {
+                    id: 6,
+                    category: 'robotics',
+                    categoryLabel: 'Robotics & CV',
+                    title: 'Autonomous Mars Rover & 6-DOF Robotic Arm',
+                    summary: 'GPS-based autonomous rover navigation (C++, Python, ROS, OpenCV, Arduino) and 6-DOF robotic arm inverse kinematics control.',
+                    highlights: [
+                        'Autonomous GPS path planning and obstacle avoidance developed for the University Rover Challenge (6th Globally, 1st in Asia).',
+                        '6-DOF robotic arm positioning control system built using inverse kinematics in MATLAB and C++.'
+                    ],
+                    tags: ['ROS', 'C++', 'Python', 'OpenCV', 'Arduino', 'MATLAB'],
+                    demoUrl: null
+                },
+                {
+                    id: 7,
+                    category: 'webar',
+                    categoryLabel: 'WebAR & AI',
+                    title: 'AI Virtual Try-On for Apparel (AinoviQ)',
+                    summary: 'Deep-learning garment try-on pipeline customized from PF-AFN, VITON-HD and RMGN, served through Python inference APIs on on-premise multi-GPU servers.',
+                    highlights: [
+                        'Body parsing and pose estimation with Detectron2/DensePose and OpenPose for upper-body garment synthesis.',
+                        'Administered on-premise GPU infrastructure (NVIDIA RTX A6000 48GB and 4x RTX 3090 Ti) behind Python backend inference APIs.',
+                        'Built at AinoviQ IT Ltd., a BASIS associate member venture, alongside real-time AR try-on modules for makeup, eyewear and jewelry.'
+                    ],
+                    tags: ['PyTorch', 'Detectron2', 'DensePose', 'OpenPose', 'Multi-GPU'],
+                    demoUrl: null
+                }
+            ];
+            // Backend-first ordering: microservices projects lead the grid
+            projectsData.sort((x, y) => (x.category === 'microservices' ? 0 : 1) - (y.category === 'microservices' ? 0 : 1));
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const projectTabs = document.querySelectorAll('.project-tab');
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            function renderProjects(filter = 'all') {
+                const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+                projectsGrid.innerHTML = list.map(p => `
+                    <article data-project-id="${p.id}" class="project-card cursor-pointer cyber-card rounded-2xl p-6 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-orangeTech/15 text-orangeTech border border-orangeTech/30">${p.categoryLabel}</span>
+                                ${p.demoUrl ? '<span class="font-mono text-[10px] text-cyanTelemetry">LIVE DEMO</span>' : ''}
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-orangeTech transition-colors mb-2.5 leading-snug">${p.title}</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed mb-5">${p.summary}</p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${p.tags.slice(0, 4).map(tag => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-white/5 text-zinc-300 border border-white/10">${tag}</span>`).join('')}
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 font-mono text-xs text-cyanTelemetry group-hover:text-white transition-colors">
+                                <span>Inspect Architecture</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                document.querySelectorAll('.project-card').forEach(card => {
+                    card.addEventListener('click', () => openProjectModal(Number(card.dataset.projectId)));
+                });
+            }
+
+            function openProjectModal(id) {
+                const p = projectsData.find(item => item.id === id);
+                if (!p) return;
+                document.getElementById('modal-category').textContent = p.categoryLabel;
+                document.getElementById('modal-title').textContent = p.title;
+                document.getElementById('modal-summary').textContent = p.summary;
+                document.getElementById('modal-highlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+                document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-white/5 text-zinc-200 border border-white/10">${t}</span>`).join('');
+
+                const demoWrap = document.getElementById('modal-demo-wrap');
+                const demoLink = document.getElementById('modal-demo-link');
+                if (p.demoUrl) {
+                    demoLink.href = p.demoUrl;
+                    demoWrap.classList.remove('hidden');
+                } else {
+                    demoWrap.classList.add('hidden');
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+            projectTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    projectTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-orangeTech/20', 'text-orangeTech', 'border-orangeTech/50');
+                        t.classList.add('bg-surface', 'text-zinc-300', 'border-white/10');
+                    });
+                    tab.classList.add('active', 'bg-orangeTech/20', 'text-orangeTech', 'border-orangeTech/50');
+                    tab.classList.remove('bg-surface', 'text-zinc-300', 'border-white/10');
+                    renderProjects(tab.dataset.projectFilter);
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 7. FILTERABLE TECHNICAL SKILLS MATRIX
+            // ---------------------------------------------------------
+            const skillDomains = [
+                {
+                    key: 'backend',
+                    title: 'Backend & Architecture',
+                    level: 96,
+                    items: ['PHP (Laravel)', 'Java (Spring Boot)', 'Node.js (NestJS, TypeScript)', 'Python (Django, FastAPI)', 'Microservices', 'CQRS', 'Event Sourcing', 'REST', 'gRPC', 'WebSockets', 'SSE', 'OAuth2.0 / JWT']
+                },
+                {
+                    key: 'frontend',
+                    title: 'Frontend & WebAR',
+                    level: 90,
+                    items: ['Angular', 'Three.js', 'MediaPipe', 'RxJS', 'Shopify', 'WooCommerce', 'Drupal', 'Squarespace Integrations']
+                },
+                {
+                    key: 'data',
+                    title: 'Data & Messaging',
+                    level: 94,
+                    items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'TypeORM', 'RabbitMQ', 'Kafka', 'BullMQ']
+                },
+                {
+                    key: 'devops',
+                    title: 'DevOps & Cloud',
+                    level: 88,
+                    items: ['Docker', 'Kubernetes', 'AWS (EC2)', 'Azure', 'Terraform', 'Jenkins', 'GitHub Actions', 'Netlify', 'Ubuntu / Linux']
+                },
+                {
+                    key: 'ai',
+                    title: 'AI, ML & Robotics',
+                    level: 91,
+                    items: ['PyTorch', 'TensorFlow', 'OpenCV', 'ROS', 'C / C++', 'Arduino', 'MATLAB', 'UiPath (RPA)']
+                }
+            ];
+
+            const skillsGrid = document.getElementById('skills-grid');
+            const skillTabs = document.querySelectorAll('.skill-tab');
+
+            function renderSkills(filter = 'all') {
+                const list = filter === 'all' ? skillDomains : skillDomains.filter(d => d.key === filter);
+                skillsGrid.innerHTML = list.map(domain => `
+                    <div class="cyber-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-lg font-bold text-white">${domain.title}</h3>
+                                <span class="font-mono text-xs text-cyanTelemetry">${domain.level}%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden mb-5">
+                                <div class="h-full bg-gradient-to-r from-orangeTech to-cyanTelemetry rounded-full" style="width: ${domain.level}%"></div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${domain.items.map(item => `<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian/80 text-zinc-200 border border-white/10 hover:border-orangeTech/40 transition-colors">${item}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            skillTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    skillTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-orangeTech/20', 'text-orangeTech', 'border-orangeTech/50');
+                        t.classList.add('bg-surface', 'text-zinc-300', 'border-white/10');
+                    });
+                    tab.classList.add('active', 'bg-orangeTech/20', 'text-orangeTech', 'border-orangeTech/50');
+                    tab.classList.remove('bg-surface', 'text-zinc-300', 'border-white/10');
+                    renderSkills(tab.dataset.skillFilter);
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 8. NAVBAR SCROLL, MOBILE MENU & SCROLL REVEAL
+            // ---------------------------------------------------------
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden');
+                menuIconClose.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/10');
+                } else {
+                    navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/10');
+                }
+
+                let currentId = '';
+                sections.forEach(sec => {
+                    if (window.scrollY >= sec.offsetTop - 140) currentId = sec.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            });
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // ---------------------------------------------------------
+            // INITIALIZE ON WINDOW LOAD
+            // ---------------------------------------------------------
+            window.addEventListener('load', () => {
+                resizeCanvas();
+                animateCanvas();
+                typeRole();
+                renderProjects('all');
+                renderSkills('all');
+            });
+        })();
+    </script>
+</body>
+</html>
